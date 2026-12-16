@@ -1,0 +1,32 @@
+{
+  "file": "originals/ferrari-sf90-stradale.glb",
+  "length": 4.71,
+  "front": "-Y",
+  "rim": 0.78,
+  "parts": {
+    "ferFerrari_SF90Stradale_2020InteriorA_Material1": "cabin__cabin",
+    "bodyPaintSG1": "body__paint",
+    "ferFerrari_SF90Stradale_2020EngineA_Material1": "engine__black",
+    "ferFerrari_SF90Stradale_2020Coloured_Material1": "trim__black",
+    "fer1Ferrari_SF90Stradale_2020_Wheel1A_3D_3DWheel2A_Material1": "wheel__tyre",
+    "ferFerrari_SF90Stradale_2020Carbon2M_Material1": "trim__carbon",
+    "ferFerrari_SF90Stradale_2020LightA_Material1": "lamps__lamp",
+    "int_Color": "cabin__cabin:plain",
+    "caliper_color": "brake__caliper",
+    "red_glass": "lamps__taillamp",
+    "ferFerrari_SF90Stradale_2020Base_Material1": "trim__black",
+    "ferFerrari_SF90Stradale_2020Grille1A_Material1": "trim__black:plain",
+    "ferFerrari_SF90Stradale_2020Grille5A_Material1": "trim__black:plain",
+    "bodyPaintSG3": "trim__black",
+    "ferFerrari_SF90Stradale_2020Window_Material1": "glass__glass",
+    "fer1Ferrari_SF90Stradale_2020_CallipersCalliperA_Zone_Material1": "brake__black:plain",
+    "ferFerrari_SF90Stradale_2020Grille2A_Material1": "trim__black:plain",
+    "ferFerrari_SF90Stradale_2020InteriorTillingA_Material1": "cabin__cabin:plain",
+    "light_glass": "glass__glass",
+    "ferFerrari_SF90Stradale_2020Grille3A_Material1": "trim__black:plain",
+    "ferFerrari_SF90Stradale_2020BadgeA_Material1": "body__paint:badge",
+    "ferFerrari_SF90Stradale_2020ManufacturerPlateA_Material1": "trim__black",
+    "fer1Ferrari_SF90Stradale_2020_CallipersCalliperBadgeA_Material1": null,
+    "ferFerrari_SF90Stradale_2020Grille4A_Material1": "trim__black:plain"
+  }
+}

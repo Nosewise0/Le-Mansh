@@ -1,0 +1,15 @@
+{
+  "paint": { "color": "#d9dbdd", "roughness": 0.3, "metalness": 0.3 },
+  "glass": { "color": "#10151b", "roughness": 0.06, "metalness": 0.1, "opacity": 0.55 },
+  "lamp": { "color": "#dfe9f5", "roughness": 0.12, "metalness": 0.2 },
+  "taillamp": { "color": "#5c0a0e", "roughness": 0.15, "metalness": 0.1 },
+  "tyre": { "color": "#0e0f11", "roughness": 0.88, "metalness": 0 },
+  "rubber": { "color": "#131416", "roughness": 0.8, "metalness": 0 },
+  "rim": { "color": "#8c9299", "roughness": 0.32, "metalness": 0.8 },
+  "disc": { "color": "#6f747a", "roughness": 0.4, "metalness": 0.9 },
+  "caliper": { "color": "#b3151c", "roughness": 0.4, "metalness": 0.2 },
+  "black": { "color": "#0b0c0e", "roughness": 0.55, "metalness": 0.1 },
+  "chrome": { "color": "#d5d9de", "roughness": 0.12, "metalness": 1 },
+  "carbon": { "color": "#15171a", "roughness": 0.35, "metalness": 0.3 },
+  "cabin": { "color": "#191a1d", "roughness": 0.8, "metalness": 0 }
+}

@@ -1,0 +1,28 @@
+{
+  "file": "originals/bmw-m2-competition.glb",
+  "length": 4.461,
+  "front": "-Y",
+  "rim": 0.78,
+  "parts": {
+    "bBMW_M2Competition_2018InteriorA_Material1": "cabin__cabin",
+    "bBMW_M2Competition_2018Paint_Material1": "body__paint",
+    "bBMW_M2Competition_2018_Wheel1A_3D_3DWheel1A_Material1": "wheel__tyre",
+    "bBMW_M2Competition_2018Coloured_Material1": "trim__black",
+    "bBMW_M2Competition_2018EngineA_Material1": null,
+    "bBMW_M2Competition_2018LightA_Material1": "lamps__lamp",
+    "bBMW_M2Competition_2018Window_Material1": "glass__glass",
+    "red_glass": "lamps__taillamp",
+    "bBMW_M2Competition_2018Base_Material1": "trim__black",
+    "bBMW_M2Competition_2018Carbon1M_Material1": "trim__carbon",
+    "bBMW_M2Competition_2018CalliperGloss_Material1": "brake__caliper",
+    "bBMW_M2Competition_2018Grille4A_Material1": "trim__black:plain",
+    "bBMW_M2Competition_2018InteriorTillingColourZoneA_Material1": "cabin__cabin:plain",
+    "bBMW_M2Competition_2018BadgeA_Material1": "body__paint:badge",
+    "bBMW_M2Competition_2018Grille2A_Material1": "trim__black:plain",
+    "bBMW_M2Competition_2018Grille3A_Material1": "trim__black:plain",
+    "bBMW_M2Competition_2018ManufacturerPlateA_Material1": "trim__black",
+    "bBMW_M2Competition_2018Grille1A_Material1": "trim__black:plain",
+    "bBMW_M2Competition_2018CalliperBadgeA_Material1": null,
+    "bBMW_M2Competition_2018Grille5A_Material1": "trim__black:plain"
+  }
+}

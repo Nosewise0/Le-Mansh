@@ -1,0 +1,32 @@
+# dependencies
+/node_modules/
+
+# next.js
+/.next/
+/out/
+/build/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env*
+*.pem
+
+# logs
+*.log
+
+# original car models (109 MB)
+/originals/
+
+# blender and python
+*.blend
+*.blend1
+*.tri
+__pycache__/
+
+# tools and system files
+.claude/
+.vercel
+.vscode/
+.DS_Store
+Thumbs.db

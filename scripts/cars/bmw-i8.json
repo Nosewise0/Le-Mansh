@@ -1,0 +1,29 @@
+{
+  "file": "originals/bmw-i8.glb",
+  "length": 4.689,
+  "front": "-Y",
+  "rim": 0.82,
+  "parts": {
+    "bBMW_i8Elite_2017InteriorB_Material1": "cabin__cabin",
+    "bBMW_i8Elite_2017EngineA_Material1": null,
+    "bBMW_i8Elite_2017Coloured_Material1": "trim__black",
+    "bBMW_i8RewardRecycled_2017_Wheel1A_3D_3DWheel2A_Material1": "wheel__tyre",
+    "bBMW_i8Elite_2017Paint_Material1": "body__paint",
+    "bBMW_i8Elite_2017LightA_Material1": "lamps__lamp",
+    "bBMW_i8Elite_2017Carbon1_Material1": "trim__carbon",
+    "bBMW_i8Elite_2017Window_Material1": "glass__glass",
+    "bBMW_i8Elite_2017InteriorTillingColourZoneA_Material1": "cabin__cabin",
+    "blue": "body__paint:badge",
+    "bBMW_i8Elite_2017Base_Material1": "trim__black",
+    "bBMW_i8Elite_2017CalliperGloss_Material1": "brake__caliper",
+    "red_glass": "lamps__taillamp",
+    "bBMW_i8Elite_2017BadgeB_Material1": "body__paint:badge",
+    "bBMW_i8Elite_2017Grille1A_Material1": "trim__black",
+    "bBMW_i8Elite_2017ManufacturerPlateB_Material1": "body__paint:badge",
+    "bBMW_i8Elite_2017Grille3A_Material1": "trim__black",
+    "bBMW_i8Elite_2017Grille4A_Material1": "trim__black",
+    "emis": "cabin__cabin",
+    "bBMW_i8Elite_2017CalliperBadgeA_Material1": "brake__caliper",
+    "bBMW_i8Elite_2017Grille2A_Material1": "trim__black"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "bmw-i8": {
+    "full": 149999,
+    "light": 45002,
+    "far": 18513
+  },
+  "porsche-911-turbo-s": {
+    "full": 149953,
+    "light": 45554,
+    "far": 20318
+  },
+  "lamborghini-revuelto": {
+    "full": 149884,
+    "light": 48195,
+    "far": 23475
+  },
+  "ferrari-sf90-stradale": {
+    "full": 149985,
+    "light": 45246,
+    "far": 18303
+  },
+  "bmw-m2-competition": {
+    "full": 149999,
+    "light": 44827,
+    "far": 18244
+  },
+  "bugatti-chiron-pur-sport": {
+    "full": 149991,
+    "light": 45240,
+    "far": 19119
+  }
+}

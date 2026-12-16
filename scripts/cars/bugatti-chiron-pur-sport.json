@@ -1,0 +1,29 @@
+{
+  "file": "originals/bugatti-chiron-pur-sport.glb",
+  "length": 4.544,
+  "front": "-Y",
+  "rim": 0.78,
+  "parts": {
+    "Bugatti_ChironRMS_2020Textured2A_Material": "trim__carbon",
+    "Bugatti_ChironRMS_2020InteriorA_Material": "cabin__cabin",
+    "Bugatti_ChironRMS_2020Coloured_Material": "trim__black",
+    "Bugatti_ChironRMS_2020_Wheel1A_3D_3DWheel1A_Material": "wheel__tyre",
+    "Bugatti_ChironRMS_2020Paint_Material": "body__paint",
+    "Bugatti_ChironRMS_2020LightA_Material": "lamps__lamp",
+    "Bugatti_ChironRMS_2020TexturedA_Material": "cabin__cabin:plain",
+    "Bugatti_ChironRMS_2020Window_Material": "glass__glass",
+    "Bugatti_ChironRMS_2020Base_Material": "trim__black",
+    "Bugatti_ChironRMS_2020_CallipersCalliperGloss_Material": "brake__caliper",
+    "RED_GLASS": "lamps__taillamp",
+    "Bugatti_ChironRMS_2020Grille1A_Material": "trim__black:plain",
+    "Bugatti_ChironRMS_2020Grille6A_Material": "trim__black:plain",
+    "Bugatti_ChironRMS_2020BadgeA_Material": "body__paint:badge",
+    "Bugatti_ChironRMS_2020Grille4A_Material": "trim__black:plain",
+    "Bugatti_ChironRMS_2020_Wheel1A_3D_3DWheel1A_Material.001": "wheel__tyre",
+    "Bugatti_ChironRMS_2020Grille3A_Material": "trim__black:plain",
+    "Bugatti_ChironRMS_2020ManufacturerPlateA_Material": "trim__black",
+    "Bugatti_ChironRMS_2020Grille5A_Material": "trim__black:plain",
+    "Bugatti_ChironRMS_2020Grille7A_Material": "trim__black:plain",
+    "Bugatti_ChironRMS_2020Grille2A_Material": "trim__black:plain"
+  }
+}
