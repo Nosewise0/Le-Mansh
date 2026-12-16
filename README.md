@@ -5,6 +5,24 @@ A one-page 3D showroom for six cars. Unofficial portfolio concept, not linked to
     npm install
     npm run dev
 
+## Stack
+
+| Tool | Used for |
+|---|---|
+| [Next.js 16](https://nextjs.org) | App Router, Turbopack |
+| [React 19](https://react.dev) | interface |
+| [TypeScript 5](https://www.typescriptlang.org) | language |
+| [three.js](https://threejs.org) | all 3D, with custom GLSL shaders and Draco-compressed models |
+| [GSAP](https://gsap.com) + ScrollTrigger | animation |
+| [Lenis](https://lenis.dev) | smooth scroll |
+| Plain CSS | styling, no framework |
+| [Archivo](https://fonts.google.com/specimen/Archivo) | typeface |
+| Web Workers | preloader film, wind tunnel smoke |
+| [Blender 5.2](https://www.blender.org) + Python | preparing the car models |
+| ESLint | linting |
+
+## Where things are
+
 - `src/content/site.ts`: name, disclaimer, section order
 - `src/content/cars.ts`: the six cars, their makers' figures with sources, paints, and who made each 3D model
 - `src/store/paints.ts`: the chosen paint per car, shared by every section
