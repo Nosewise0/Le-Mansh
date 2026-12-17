@@ -145,7 +145,7 @@ export function ShowroomControls() {
         >
           {label}
         </button>
-        <p>Click the building, or drag to look around</p>
+        <p>Press the building, or drag to look around</p>
       </div>
       <span ref={tagRef} className="door-tag" data-on={over ? "" : undefined} aria-hidden="true">
         Open

@@ -15,7 +15,7 @@ next-env.d.ts
 # logs
 *.log
 
-# original car models (109 MB)
+# heavy originals: models, photos, films
 /originals/
 
 # blender and python

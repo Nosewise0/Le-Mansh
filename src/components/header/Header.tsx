@@ -29,9 +29,9 @@ export function Header() {
           <Logo />
         </a>
         <p className="header-note">
-          Unofficial
+          School
           <br />
-          concept
+          project
         </p>
         <nav className="header-nav" aria-label="Sections">
           <ul>

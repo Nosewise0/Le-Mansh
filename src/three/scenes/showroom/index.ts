@@ -41,6 +41,7 @@ const isReduced = () => window.matchMedia(REDUCED_MOTION).matches;
 const DRAG = 1.4;
 const MOST = { outside: 0.42, door: 1.2, car: 0.4 };
 const ARRIVAL_MS = 260;
+const LANDING = 1.4;
 
 // The page opens on the building, the cars load in one by one.
 export const showroom: Build = function* () {
@@ -117,6 +118,12 @@ export const showroom: Build = function* () {
     },
     close() {
       if (getShowroom().phase === "inside") run(-1);
+    },
+    land() {
+      if (getShowroom().phase === "arriving") return false;
+      running = 1;
+      finish();
+      return true;
     },
   });
 
@@ -199,7 +206,7 @@ export const showroom: Build = function* () {
   let eyeHeight = 1.25;
   let sink = 0;
   let upOutside = 0.36;
-  let poses = posesFor(false);
+  let poses = posesFor(false, 1);
   const pose: Pose = { eye: new Vector3(), target: new Vector3(), up: 0, right: 0, down: 0 };
   let turnX = 0;
   let turnY = 0;
@@ -245,6 +252,8 @@ export const showroom: Build = function* () {
       ahead.y += turnY * 7 * free;
       ahead.add(camera.position);
       near.aim(s, pose, camera.position, ahead);
+      look.drop = delta > 0 ? Math.max(0, look.drop - delta / LANDING) : 0;
+      camera.position.y += 6 * look.drop ** 3;
     }
     camera.lookAt(ahead);
 
@@ -352,7 +361,7 @@ export const showroom: Build = function* () {
       const tall = aspect < 1;
       camera.aspect = aspect;
       upOutside = tall ? 0.6 : Math.min(0.56, 0.68 / aspect);
-      poses = posesFor(tall);
+      poses = posesFor(tall, height);
       const across = upOutside * aspect;
       out = Math.max(32, tall ? 11.8 / across : 8 + 17.2 / across);
       eyeHeight = tall ? 2.6 : 1.25;

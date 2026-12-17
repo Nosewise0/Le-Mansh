@@ -1,6 +1,5 @@
 import {
   AdditiveBlending,
-  CanvasTexture,
   CubicBezierCurve3,
   Color,
   Group,
@@ -16,6 +15,7 @@ import {
 import { CARS, type CarId } from "@/content/cars";
 import { TOUR } from "@/content/tour";
 import { getShowroom } from "@/store/showroom";
+import { FLICKER_SECONDS, flicker, headlight, picture, radial } from "../../cars/lamps";
 import { lightWallOf } from "../../cars/materials";
 import type { CarModel } from "../../cars/models";
 import { driven, entered, momentOf, raced, SLIDE, slid } from "./opening";
@@ -44,17 +44,6 @@ const TALL: Spot[] = [
 ];
 
 const PUFFS = 32;
-
-// s = seconds since switched on
-function flicker(s: number) {
-  if (s < 0) return 0;
-  if (s < 0.07) return 0.8;
-  if (s < 0.17) return 0;
-  if (s < 0.23) return 0.5;
-  if (s < 0.42) return 0.04;
-  return Math.min(1, 0.25 + (s - 0.42) * 2.2);
-}
-const FLICKER_SECONDS = 0.8;
 
 type Parked = {
   index: number;
@@ -313,41 +302,6 @@ export function lineUp(glows: readonly Color[], stripes: readonly { value: numbe
     },
   };
 }
-
-function headlight(car: Group) {
-  const sum = new Vector3();
-  const point = new Vector3();
-  let seen = 0;
-  car.traverse((part) => {
-    if (!(part instanceof Mesh) || !part.name.endsWith("__lamp")) return;
-    const at = part.geometry.getAttribute("position");
-    for (let i = 0; i < at.count; i += 3) {
-      point.fromBufferAttribute(at, i).applyMatrix4(part.matrixWorld);
-      point.x = Math.abs(point.x);
-      if (point.z < 0.8 || point.x < 0.35) continue;
-      sum.add(point);
-      seen++;
-    }
-  });
-  return seen > 0 ? sum.divideScalar(seen) : sum.set(0.7, 0.65, 2);
-}
-
-function picture(draw: (pen: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 128;
-  draw(canvas.getContext("2d")!);
-  return new CanvasTexture(canvas);
-}
-
-const radial = () =>
-  picture((pen) => {
-    const fill = pen.createRadialGradient(64, 64, 0, 64, 64, 64);
-    for (const [at, level] of [[0, 1], [0.06, 0.75], [0.18, 0.2], [0.45, 0.045], [1, 0]]) {
-      fill.addColorStop(at, `rgb(255 255 255 / ${level})`);
-    }
-    pen.fillStyle = fill;
-    pen.fillRect(0, 0, 128, 128);
-  });
 
 const beams = () =>
   picture((pen) => {

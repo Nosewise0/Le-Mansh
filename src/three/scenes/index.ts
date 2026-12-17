@@ -1,6 +1,5 @@
 import type { SceneEntry } from "../view";
 
-// "above" is still a placeholder
 export const SCENES: readonly SceneEntry[] = [
   {
     id: "showroom",
@@ -18,8 +17,23 @@ export const SCENES: readonly SceneEntry[] = [
     load: async () => (await import("./tunnel")).windTunnel(),
   },
   {
+    id: "stunts",
+    still: 0,
+    load: async () => (await import("./stunts")).sideways,
+  },
+  {
     id: "above",
     still: 1,
-    load: async () => (await import("./blockout")).blockout({ from: [0, 9, 20], to: [0, 25, 0.5], level: "light" }),
+    load: async () => (await import("./park")).carPark(),
+  },
+  {
+    id: "booking",
+    still: 0,
+    load: async () => (await import("./booking")).driveStage(),
+  },
+  {
+    id: "letters",
+    still: 0,
+    load: async () => (await import("./letters")).lettersHall(),
   },
 ];

@@ -1,6 +1,6 @@
 import { STOPS } from "@/content/tour";
 import { getShowroom, setShowroom } from "@/store/showroom";
-import { glideTo, headingFor } from "./scroll";
+import { glideTo, headingFor, jumpTo } from "./scroll";
 
 // Snaps the hall to whole stops, one screen each.
 
@@ -34,6 +34,12 @@ export function goToStop(stop: number, then?: () => void) {
     gliding = false;
     then?.();
   });
+}
+
+export function landOn(stop: number) {
+  goal = stop;
+  gliding = false;
+  jumpTo(section().offsetTop + stop * screen());
 }
 
 export const step = (way: 1 | -1) => goToStop((goal ?? Math.round(scrollStop())) + way);

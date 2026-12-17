@@ -1,0 +1,15 @@
+# Netlify, Cloudflare Pages and scripts/serve.mjs read this. vercel.json says the same for Vercel.
+
+# a week
+/cars/*
+  Cache-Control: public, max-age=604800
+/air/*
+  Cache-Control: public, max-age=604800
+/films/*
+  Cache-Control: public, max-age=604800
+/stunts/*
+  Cache-Control: public, max-age=604800
+
+# names change with the content
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

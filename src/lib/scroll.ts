@@ -8,6 +8,12 @@ export function setLenis(next: Lenis | undefined) {
 
 export const headingFor = () => (lenis?.isScrolling === "smooth" ? lenis.targetScroll : window.scrollY);
 
+export function jumpTo(top: number) {
+  if (!lenis) return window.scrollTo({ top, behavior: "instant" });
+  lenis.resize();
+  lenis.scrollTo(top, { immediate: true, force: true });
+}
+
 const inOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
 export function glideTo(top: number, seconds: number, done: () => void) {

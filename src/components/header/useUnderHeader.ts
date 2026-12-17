@@ -28,10 +28,14 @@ export function useUnderHeader(ref: React.RefObject<HTMLElement | null>): Under 
     };
 
     watch();
+    // night falls on the car park
+    const grounds = new MutationObserver(watch);
+    grounds.observe(document.querySelector("main")!, { subtree: true, attributeFilter: ["data-ground"] });
     window.addEventListener("resize", watch);
     return () => {
       window.removeEventListener("resize", watch);
       observer?.disconnect();
+      grounds.disconnect();
     };
   }, [ref]);
 

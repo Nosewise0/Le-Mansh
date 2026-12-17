@@ -162,6 +162,8 @@ function Row({ id }: { id: (typeof RACERS)[number]["id"] }) {
   const first = RACERS.find((racer) => racer.id === id)!.place === "First";
   return (
     <li data-first={first ? "" : undefined} style={{ "--paint": color } as React.CSSProperties}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/cars/${id}/side.webp`} alt="" loading="lazy" />
       <i />
       <p>
         <b>0</b> <small>km/h</small> <em />

@@ -1,4 +1,4 @@
-import { Box3, Group, Mesh, SRGBColorSpace, TextureLoader, Vector3, type Object3D } from "three";
+import { Box3, Group, ImageBitmapLoader, Mesh, SRGBColorSpace, Texture, Vector3, type Object3D } from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import type { CarId } from "@/content/cars";
@@ -19,6 +19,9 @@ export const hasModel = (carId: CarId) => carId in models;
 
 const loading = new Map<string, Promise<Group>>();
 let gltf: GLTFLoader | undefined;
+// unpacks off the main thread, an <img> would stall the frame that uploads it
+const pictures = new ImageBitmapLoader();
+pictures.setOptions({ premultiplyAlpha: "none", colorSpaceConversion: "none" });
 
 // copies share shapes and materials
 export async function loadCar(carId: CarId, level: Level): Promise<CarModel> {
@@ -35,10 +38,11 @@ export async function loadCar(carId: CarId, level: Level): Promise<CarModel> {
 async function read(carId: CarId, level: Level) {
   gltf ??= new GLTFLoader().setDRACOLoader(new DRACOLoader());
   const picture = async (name: string) => {
-    const texture = await new TextureLoader().loadAsync(`/cars/${carId}/${name}.webp`);
+    const texture = new Texture(await pictures.loadAsync(`/cars/${carId}/${name}.webp`));
     // glTF flips v
     texture.flipY = false;
     texture.anisotropy = 4;
+    texture.needsUpdate = true;
     return texture;
   };
   const [{ scene }, paint, shadow] = await Promise.all([

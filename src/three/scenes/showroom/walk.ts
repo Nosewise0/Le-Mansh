@@ -12,7 +12,13 @@ export type Pose = {
   down: number;
 };
 
-export function posesFor(tall: boolean): Pose[] {
+// on short phones the words reach higher, so the car moves up
+function lifted(height: number) {
+  const words = 1 - 412 / height;
+  return -0.13 - 0.41 + Math.min(0.41, Math.max(0.26, words - 0.1));
+}
+
+export function posesFor(tall: boolean, height: number): Pose[] {
   const door: Pose = {
     eye: new Vector3(0, 1.6, -1.2),
     target: new Vector3(0, 1.75, -11.2),
@@ -27,7 +33,7 @@ export function posesFor(tall: boolean): Pose[] {
       target: new Vector3(x - side * 0.3, tall ? 1.2 : 1.25, z - 0.1),
       up: tall ? 0.66 : 0.4,
       right: tall ? 0 : side * 0.16,
-      down: tall ? -0.13 : 0.09,
+      down: tall ? lifted(height) : 0.09,
     };
   });
   const end: Pose = {

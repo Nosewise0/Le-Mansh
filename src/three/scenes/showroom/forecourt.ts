@@ -1,18 +1,6 @@
-import {
-  HalfFloatType,
-  LinearMipmapLinearFilter,
-  Matrix4,
-  Mesh,
-  PerspectiveCamera,
-  PlaneGeometry,
-  ShaderMaterial,
-  SRGBColorSpace,
-  Vector3,
-  WebGLRenderTarget,
-  type Scene,
-  type WebGLRenderer,
-} from "three";
-import { GRAIN_GLSL, HALF, NOISE_GLSL, ONLY_MIRRORED, UNMIRRORED } from "./plan";
+import { Mesh, PlaneGeometry, ShaderMaterial } from "three";
+import { mirrorPicture } from "../../mirror";
+import { GRAIN_GLSL, HALF, NOISE_GLSL, UNMIRRORED } from "./plan";
 
 // blurred anyway, so low res is fine
 const SHARE = 0.6;
@@ -20,21 +8,10 @@ const MAX_SIDE = 800;
 
 // wet ground with a planar reflection
 export function forecourt() {
-  const target = new WebGLRenderTarget(4, 4, {
-    type: HalfFloatType,
-    colorSpace: SRGBColorSpace,
-    // mipmaps for the blur
-    generateMipmaps: true,
-    minFilter: LinearMipmapLinearFilter,
-  });
-  // same colour space as the canvas, or three.js swaps every shader twice a frame
-  Object.assign(target, { isXRRenderTarget: true });
-  const below = new PerspectiveCamera();
-  below.layers.enable(ONLY_MIRRORED);
-  const toPicture = new Matrix4();
+  const mirror = mirrorPicture(SHARE, MAX_SIDE);
   const uniforms = {
-    picture: { value: target.texture },
-    toPicture: { value: toPicture },
+    picture: { value: mirror.target.texture },
+    toPicture: { value: mirror.toPicture },
     pour: { value: 0 },
   };
   const material = new ShaderMaterial({
@@ -102,36 +79,5 @@ void main() {
   mesh.position.y = -0.012;
   mesh.layers.set(UNMIRRORED);
 
-  const eye = new Vector3();
-  const ahead = new Vector3();
-  function mirror(renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera) {
-    camera.updateMatrixWorld();
-    eye.setFromMatrixPosition(camera.matrixWorld);
-    ahead.set(0, 0, -1).transformDirection(camera.matrixWorld);
-    below.position.set(eye.x, -eye.y, eye.z);
-    below.up.set(0, -1, 0);
-    below.lookAt(eye.x + ahead.x, -eye.y - ahead.y, eye.z + ahead.z);
-    below.updateMatrixWorld();
-    below.projectionMatrix.copy(camera.projectionMatrix);
-    below.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
-    toPicture
-      .set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
-      .multiply(below.projectionMatrix)
-      .multiply(below.matrixWorldInverse);
-    renderer.setRenderTarget(target);
-    renderer.render(scene, below);
-    renderer.setRenderTarget(null);
-  }
-
-  return {
-    mesh,
-    pour: uniforms.pour,
-    target,
-    mirror,
-    resize(width: number, height: number) {
-      const scale = Math.min(SHARE, MAX_SIDE / Math.max(width, height));
-      target.setSize(Math.ceil(width * scale), Math.ceil(height * scale));
-    },
-  };
+  return { mesh, pour: uniforms.pour, target: mirror.target, mirror: mirror.draw, resize: mirror.resize };
 }
-

@@ -39,6 +39,8 @@ export const look = {
   pointer: null as { x: number; y: number } | null,
   dragX: 0,
   dragY: 0,
+  // 1 to 0 while the camera lands from above
+  drop: 0,
 };
 
 // the scene resets it
@@ -57,6 +59,8 @@ export function resetLook() {
 type Door = {
   open(at?: { x: number; y: number }): void;
   close(): void;
+  // straight inside, without the film. False while cars still arrive
+  land(): boolean;
 };
 let door: Door | null = null;
 

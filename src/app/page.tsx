@@ -1,8 +1,12 @@
+import { Booking } from "@/components/Booking";
+import { CarPark } from "@/components/CarPark";
 import { Experience } from "@/components/Experience";
+import { Films } from "@/components/Films";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/header/Header";
 import { Race } from "@/components/Race";
 import { ShowroomControls } from "@/components/ShowroomControls";
+import { Sideways } from "@/components/Sideways";
 import { SideViews } from "@/components/SideViews";
 import { Tour } from "@/components/Tour";
 import { Tunnel } from "@/components/Tunnel";
@@ -21,13 +25,27 @@ export default function Page() {
         <h1 className="sr-only">{SITE_NAME}</h1>
         {SECTIONS.map((section) => {
           const { id, title, ground } = section;
-          const copy = id === "race" ? (
+          const copy = id === "films" ? (
+            <Films />
+          ) : id === "race" ? (
             <div className="copy">
               <Race />
             </div>
           ) : id === "wind-tunnel" ? (
             <div className="copy">
               <Tunnel />
+            </div>
+          ) : id === "stunts" ? (
+            <div className="copy">
+              <Sideways />
+            </div>
+          ) : id === "above" ? (
+            <div className="copy">
+              <CarPark />
+            </div>
+          ) : id === "booking" ? (
+            <div className="copy">
+              <Booking />
             </div>
           ) : (
             <div className="copy">
